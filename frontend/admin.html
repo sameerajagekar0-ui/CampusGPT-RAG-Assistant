@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusGPT – Admin Panel</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="brand">
+            <div class="brand-icon">CG</div>
+            <div class="brand-text">
+                <h1>CampusGPT Admin</h1>
+                <span>Document & RAG Knowledge Manager</span>
+            </div>
+        </a>
+        <div class="nav-actions">
+            <a href="/" class="btn btn-outline">Student Chat</a>
+            <button id="adminLogoutBtn" class="btn btn-outline hidden" type="button">Logout</button>
+        </div>
+    </header>
+
+    <!-- Admin Login View -->
+    <main id="adminLoginView" class="auth-wrapper">
+        <div class="card auth-card">
+            <h2>Admin Login</h2>
+            <p class="subtitle">Sign in to upload, index, and manage college PDF documents.</p>
+
+            <div id="loginAlert" class="alert"></div>
+
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="admin" required />
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required />
+                </div>
+                <button id="loginBtn" type="submit" class="btn btn-primary full-width">Login</button>
+            </form>
+            <p class="hint-text">Default credentials: <strong>admin</strong> / <strong>admin123</strong></p>
+        </div>
+    </main>
+
+    <!-- Admin Dashboard View -->
+    <main id="adminDashboardView" class="dashboard-container hidden">
+        <div id="dashboardAlert" class="alert"></div>
+
+        <!-- Summary Stats -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Uploaded Documents</div>
+                <div id="statDocs" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Indexed FAISS Chunks</div>
+                <div id="statChunks" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Active Categories</div>
+                <div id="statCategories" class="stat-value">0</div>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+            <!-- Upload PDF Form -->
+            <div class="card">
+                <h3 class="section-title">Upload & Index PDF</h3>
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label for="docTitle">Document Title</label>
+                        <input
+                            type="text"
+                            id="docTitle"
+                            class="form-control"
+                            placeholder="e.g., B.Tech CSE Semester 4 Syllabus"
+                            required
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="docCategory">Category</label>
+                        <select id="docCategory" class="form-control" required>
+                            <option value="Notices">Notices</option>
+                            <option value="Syllabus">Syllabus</option>
+                            <option value="Regulations">Regulations</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pdfFile">PDF File</label>
+                        <input
+                            type="file"
+                            id="pdfFile"
+                            class="form-control"
+                            accept=".pdf,application/pdf"
+                            required
+                        />
+                    </div>
+                    <button id="uploadBtn" type="submit" class="btn btn-primary full-width">
+                        Upload & Index PDF
+                    </button>
+                </form>
+            </div>
+
+            <!-- Uploaded Documents List -->
+            <div class="card">
+                <h3 class="section-title">Uploaded College Documents</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Pages</th>
+                                <th>Chunks</th>
+                                <th>Uploaded</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="documentsTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">Loading documents...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/admin.js"></script>
+</body>
+</html>

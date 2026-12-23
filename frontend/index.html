@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusGPT – Student Knowledge Assistant</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="brand">
+            <div class="brand-icon">CG</div>
+            <div class="brand-text">
+                <h1>CampusGPT</h1>
+                <span>Smart College Knowledge Assistant</span>
+            </div>
+        </a>
+        <div class="nav-actions">
+            <span id="studentPill" class="user-pill hidden"></span>
+            <a href="/admin" class="btn btn-outline">Admin Panel</a>
+            <button id="studentLogoutBtn" class="btn btn-outline hidden" type="button">Switch Student</button>
+        </div>
+    </header>
+
+    <!-- Simple Student Entry Card -->
+    <main id="studentLoginView" class="auth-wrapper">
+        <div class="card auth-card">
+            <h2>Student Portal</h2>
+            <p class="subtitle">Enter your details to ask questions about college notices, syllabus, and regulations.</p>
+
+            <div id="studentLoginAlert" class="alert alert-error"></div>
+
+            <form id="studentLoginForm">
+                <div class="form-group">
+                    <label for="studentName">Full Name</label>
+                    <input
+                        type="text"
+                        id="studentName"
+                        class="form-control"
+                        placeholder="e.g., Aarav Patil"
+                        required
+                    />
+                </div>
+                <div class="form-group">
+                    <label for="studentRoll">Roll Number / PRN</label>
+                    <input
+                        type="text"
+                        id="studentRoll"
+                        class="form-control"
+                        placeholder="e.g., CSE-73"
+                        required
+                    />
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Start Chatting</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Student Chatbot Interface -->
+    <main id="chatView" class="chat-page hidden">
+        <div class="chat-toolbar">
+            <div class="filter-group">
+                <label for="categoryFilter">Search Category:</label>
+                <select id="categoryFilter">
+                    <option value="All">All Documents</option>
+                    <option value="Notices">Notices</option>
+                    <option value="Syllabus">Syllabus</option>
+                    <option value="Regulations">Regulations</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <button id="clearChatBtn" class="btn btn-outline" type="button">Clear Chat</button>
+        </div>
+
+        <section class="chat-box">
+            <div id="chatMessages" class="chat-messages">
+                <div id="welcomeBox" class="welcome-box">
+                    <h2>Welcome to CampusGPT</h2>
+                    <p>Ask any question about uploaded college PDFs. Answers are generated strictly from official documents with page citations.</p>
+                    <div class="sample-prompts">
+                        <button type="button" class="prompt-chip">What is the minimum attendance requirement?</button>
+                        <button type="button" class="prompt-chip">Summarize the exam pattern from the syllabus</button>
+                        <button type="button" class="prompt-chip">Are there any upcoming exam notices?</button>
+                    </div>
+                </div>
+            </div>
+
+            <form id="chatForm" class="chat-input-bar">
+                <input
+                    type="text"
+                    id="questionInput"
+                    class="form-control"
+                    placeholder="Ask a question about notices, syllabus, or regulations..."
+                    autocomplete="off"
+                    required
+                />
+                <button id="sendBtn" type="submit" class="btn btn-primary">Send</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="/static/student.js"></script>
+</body>
+</html>
